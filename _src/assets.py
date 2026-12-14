@@ -15,14 +15,7 @@ LIL=[(0,'#85189A'),(.35,'#D562C6'),(.7,'#E89CF2'),(1,'#FDF3FF')]
 for i in range(1,10):
     im=Image.open(S+f'fotos/{i}.jpg').convert('RGB');im.save(O+f'fotos/f{i}.webp',quality=82,method=6)
     im.resize((760,506),Image.LANCZOS).save(O+f'fotos/f{i}-t.webp',quality=80,method=6)
-# adornos (ya desenfocados) + magenta
-A=H+'xv-amanda-diaz/assets/'
-gmap(Image.open(A+'adorno-peonia-lila.webp'),LIL).save(O+'assets/adorno-1.webp',quality=70)
-gmap(Image.open(A+'adorno-peonia-rosa.webp'),MOR).save(O+'assets/adorno-2.webp',quality=70)
-f=Image.open(H+'xv-kiara-nieto/assets/flor-b.webp').convert('RGBA').crop((0,0,543,470));p=Image.new('RGBA',(640,570),(0,0,0,0));p.paste(f,(48,50))
-p=gmap(p,MOR);m=p.split()[3].filter(ImageFilter.GaussianBlur(9));q=np.asarray(p).astype(float);al=q[...,3:]/255
-pm=Image.fromarray((q[...,:3]*al).astype('uint8')).filter(ImageFilter.GaussianBlur(9));pa=np.maximum(np.asarray(m).astype(float)/255,1e-3)[...,None]
-c=np.clip(np.asarray(pm)/pa,0,255);Image.fromarray(np.concatenate([c,np.asarray(m)[...,None]],-1).astype('uint8'),'RGBA').save(O+'assets/adorno-3.webp',quality=70)
+# adornos: ver adornos.py
 # pétalos
 P=H+'boda-andrea-giovana-gomez-sanchez-luis-uriel-licona-rojas/flores/petalo-1.webp'
 for n,(src,st) in enumerate([(P,LIL),(H+'xv-kiara-nieto/assets/part-petalo.webp',MOR),(P,[(0,'#A93BB5'),(.5,'#E89CF2'),(1,'#FFFFFF')])],1):

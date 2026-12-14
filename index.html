@@ -1328,7 +1328,6 @@ canvas.petalos{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-e
 #hero .hero-name{display:flex;justify-content:center;align-items:baseline;gap:.2em;width:max-content;max-width:100%;margin:0 auto;font-size:clamp(40px,12.6vw,128px);line-height:1.12;letter-spacing:-.015em;color:#FFF;white-space:nowrap;text-shadow:0 2px 22px rgba(43,2,49,.6)}
 #hero .hero-and{display:inline-block;font-family:var(--display);font-style:italic;font-size:.74em;margin:0;line-height:1;color:#E89CF2;text-shadow:none}
 #hero .hero-date{margin-top:2px;font-size:21px;letter-spacing:.16em;padding-left:.16em;gap:12px;position:relative;z-index:2;color:#FFF;flex-wrap:nowrap}
-#hero .hero-place{margin-top:12px;font-size:14px;font-weight:600;letter-spacing:.14em;padding-left:.14em;color:#FBE4FD}
 
 /* ── mensaje ── */
 .mensaje{padding-top:40px}
@@ -1547,7 +1546,6 @@ footer::before{display:none}
       <div class="hero-date">
         <span>17</span><span class="sep">·</span><span>Abril</span><span class="sep">·</span><span>2027</span>
       </div>
-      <div class="hero-place">Tlalnepantla, Edo. de México</div>
     </div>
   </section>
 
@@ -1563,8 +1561,8 @@ footer::before{display:none}
 
   <!-- FAMILIA -->
   <section class="sec familia">
-    <img class="ad ad--r" src="assets/adorno-1.webp" alt="" decoding="async">
-    <img class="ad ad--bl" src="assets/adorno-3.webp" alt="" decoding="async">
+    <img class="ad ad--r" src="assets/adorno-1.webp?v=2" alt="" decoding="async">
+    <img class="ad ad--bl" src="assets/adorno-3.webp?v=2" alt="" decoding="async">
     <div class="container">
       <div class="eyebrow">Con el amor de</div>
       <h2>Nuestra <em>familia</em></h2>
@@ -1652,7 +1650,7 @@ footer::before{display:none}
 
   <!-- VESTIMENTA -->
   <section class="sec vestir">
-    <img class="ad ad--l" src="assets/adorno-2.webp" alt="" decoding="async">
+    <img class="ad ad--l" src="assets/adorno-2.webp?v=2" alt="" decoding="async">
     <div class="container">
       <div class="eyebrow">Código de vestimenta</div>
       <h2><em>Cocktail</em></h2>
@@ -1670,7 +1668,7 @@ footer::before{display:none}
   <!-- SOLO ADULTOS -->
   <section class="sec adultos">
     <div class="lp-niebla"></div>
-    <img class="ad ad--c" src="assets/adorno-1.webp" alt="" decoding="async">
+    <img class="ad ad--c" src="assets/adorno-1.webp?v=2" alt="" decoding="async">
     <div class="container">
       <div class="eyebrow">Solo adultos</div>
       <p class="ad-txt">Adoramos a sus pequeños, pero creemos que necesitan una noche libre.</p>
@@ -1977,7 +1975,6 @@ function launchInvitation(){
     .fromTo('.hero-and',{opacity:0,scale:.4,rotate:-20},{opacity:1,scale:1,rotate:0,duration:.9,ease:'back.out(1.6)'},'-=.6')
     .fromTo(lChars,{opacity:0,y:80,rotateX:-60},{opacity:1,y:0,rotateX:0,duration:1.1,stagger:.035,ease:'power4.out'},'-=.7')
     .fromTo('.hero-date > *',{opacity:0,y:12},{opacity:1,y:0,duration:.7,stagger:.06,ease:'power2.out'},'-=.4')
-    .fromTo('.hero-place',{opacity:0,y:10},{opacity:1,y:0,duration:.8},'-=.4')
     ;
 
   if(window.ScrollTrigger) ScrollTrigger.refresh();
