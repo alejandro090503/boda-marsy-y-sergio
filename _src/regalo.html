@@ -1,0 +1,20 @@
+<div class="giftbox-stage">
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div>
+    <button class="giftbox" id="giftbox" type="button" aria-label="Abrir los datos para transferencia" aria-expanded="false" aria-controls="gift-backdrop">
+@@SVG@@
+    </button>
+    <span class="giftbox-cta" id="giftbox-cta">Toca el regalo</span>
+  </div>
+</div>
+<div class="gift-backdrop" id="gift-backdrop" role="dialog" aria-modal="true" aria-label="Transferencia">
+  <div class="gift-reveal">
+    <button class="gift-close" id="gift-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <img class="gr-bbva" src="assets/bbva-logo.svg" alt="BBVA" decoding="async">
+    <div class="gr-title">Transferencia</div>
+    <div class="gr-acc-n">Martha Salazar</div>
+    <div class="gr-lbl">CLABE</div>
+    <div class="gr-clabe">012180029240550555</div>
+    <button class="btn gr-copy" data-clabe="012180029240550555" type="button">Copiar CLABE</button>
+  </div>
+</div>

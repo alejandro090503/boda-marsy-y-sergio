@@ -26,5 +26,5 @@
   gsap.fromTo('.ad-txt,.ad-txt2',{opacity:0,filter:'blur(16px)',scale:.96},{opacity:1,filter:'blur(0px)',scale:1,duration:1.7,stagger:.35,ease:'power1.out',clearProps:'filter',scrollTrigger:st('.ad-txt')});
   /* galería: título se abre desde el centro */
   gsap.fromTo('.gal-head h2',{clipPath:'inset(0 50% 0 50%)'},{clipPath:'inset(0 -5% 0 -5%)',duration:1.4,ease:'power3.inOut',scrollTrigger:st('.gal-head')});
-  gsap.fromTo('.tb-card',{opacity:0,y:60},{opacity:1,y:0,duration:1.1,ease:'back.out(1.3)',scrollTrigger:st('.tb-card','top 90%')});
+  gsap.fromTo('.giftbox-stage > div',{opacity:0,y:-90,rotate:-8},{opacity:1,y:0,rotate:0,duration:1.3,ease:'bounce.out',scrollTrigger:st('.giftbox-stage','top 86%')});
 })();

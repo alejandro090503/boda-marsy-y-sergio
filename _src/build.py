@@ -31,7 +31,7 @@ rsvp=rep(rsvp,'<section class="section-paper rsvp-jen">','<section class="sectio
 foot=body[body.index('  <footer>'):body.index('</footer>')+9]
 foot=re.sub(r'<svg class="footer-ornament".*?</svg>','',foot,flags=re.S)
 foot=re.sub(r'<div class="footer-names">.*?</div>','<div class="footer-names lp-cascada">Marsy &amp; Sergio</div>',foot)
-foot=re.sub(r'<div class="footer-date">.*?</div>','<div class="footer-date">17 · 04 · 2027</div>',foot);foot=rep(foot,'<footer>','<footer>\n    <div class="lp-niebla"></div>\n    <canvas class="lp-caida" data-n="6" data-sprites="assets/caida-1.webp,assets/caida-2.webp,assets/caida-3.webp"></canvas>')
+foot=re.sub(r'<div class="footer-date">.*?</div>','<div class="footer-date">17 · 04 · 2027</div>',foot);foot=rep(foot,'<footer>','<footer>\n    <div class="pie-tinta" aria-hidden="true"><div>'+'<img src="assets/tinta-pie.webp" alt="" width="768" height="1016" decoding="async">'*4+'</div></div>\n    <div class="lp-niebla"></div>\n    <canvas class="lp-caida" data-n="6" data-sprites="assets/caida-1.webp,assets/caida-2.webp,assets/caida-3.webp"></canvas>')
 # ── bloques ──
 B=lambda n:rd(N+'bloques/'+n)
 pos=['48% 40%','47% 38%','42% 40%','50% 40%','50% 40%','50% 45%','52% 38%','50% 45%','50% 45%']
@@ -62,7 +62,13 @@ it='''<div class="kit-itin" id="kitItiRoot">
   </div>
 </div>'''
 sob=rep(rep(col(B('R-sobres.html')),'Celebra con nosotras','Con cariño'),'N&amp;L','S&amp;M')
-tr=rep(rep(rep(col(B('R-transfer.html')),'Krizya Nicole Chávez Anguiano','Martha Salazar'),'012 180 015516769411','012180029240550555'),'012180015516769411','012180029240550555')
+paola=rd(H+'boda-paola-e-ivan/index.html')
+PAL={'#2C4266':'#6A0F78','#3A5478':'#85189A','#C9A456':'#E89CF2','#755D28':'#B14BB5','#E8D5A0':'#FBE4FD'}
+g0=paola.index('<svg viewBox="0 0 200 190"');svg=paola[g0:paola.index('</svg>',g0)+6]
+for k,v in PAL.items(): svg=svg.replace(k,v)
+g0=paola.index('/* --- La caja --- */');gcss=col(paola[g0:paola.index('/* --- Carrusel interno --- */',g0)])+'.gr-title{font-family:var(--display);font-style:italic}'
+tr=rd(P+'_src/regalo.html').replace('@@SVG@@',svg)
+_old=lambda:rep(rep(rep(col(B('R-transfer.html')),'Krizya Nicole Chávez Anguiano','Martha Salazar'),'012 180 015516769411','012180029240550555'),'012180015516769411','012180029240550555')
 cuerpo=rd(P+'_src/cuerpo.html').replace('@@MAPA@@',MAPA.replace('&','&amp;')).replace('@@ITIN@@',it).replace('@@GALERIA@@',gal).replace('@@SOBRES@@',sob).replace('@@TRANSFER@@',tr)
 # ── extra (A polvo de estrellas) ──
 ex=col(rd(N+'extra.css'));ex=ex[ex.index('/* A · polvo'):ex.index('@media (prefers-reduced')]
@@ -84,6 +90,40 @@ js=rep(js,'  startParticles();\n','');js=rep(js,'const MUSIC_START_OFFSET = 17;'
 js=rep(js,'2027-01-02T17:00:00-06:00','2027-04-17T14:45:00-06:00')
 js=rep(js,"'https://boda-alma-y-luis.vercel.app'","'https://boda-marsy-y-sergio.vercel.app'");js=rep(js,'new Date(2026, 11, 16, 23, 59, 59, 999);   /* 16 dic 2026 */','new Date(2027, 1, 15, 23, 59, 59, 999);   /* 15 feb 2027 */')
 js=js.replace('#9a4a3a','#85189A').replace("'#C4973A'","'#B14BB5'")
+# sobre: cuando la luz ya casi llena la pantalla, el video se disuelve directo en la invitación
+a=js.index('  function revealInvitation(){');b=js.index('  function onTimeUpdate(){')
+js=js[:a]+'''  function triggerFlash(){
+    if(flashed) return;
+    flashed = true;
+    if(safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
+    wrap.style.visibility = 'visible';
+    envScreen.classList.add('se-va');
+    try { launchInvitation(); } catch(e){}
+    try { startMusic(); } catch(e){}
+    gsap.to(envScreen,{opacity:0,duration:1.9,ease:'sine.inOut',onComplete:function(){
+      envScreen.style.display = 'none';
+      try { envVideo.pause(); } catch(e){}
+    }});
+  }
+
+'''+js[b:]
+js=rep(js,'if(envVideo.currentTime >= dur - 2) triggerFlash();','if(envVideo.currentTime >= dur - .7) triggerFlash();')
+js=rep(js,"if(envHint) gsap.to(envHint,","envScreen.classList.add('abriendo');\n    if(envHint) gsap.to(envHint,")
+# el respaldo vigila el avance real del video: solo abre solo si lleva 5 s detenido
+a=js.index("      if(envImage){\n        gsap.to(envImage,{opacity:0,duration:.7");b=js.index("      envVideo.addEventListener('timeupdate', onTimeUpdate);")
+js=js[:a]+"""      var visto = false;
+      function verVideo(){ if(visto || envVideo.currentTime <= 0) return; visto = true; gsap.to(envVideo,{opacity:1,duration:.5,ease:'power2.inOut',onComplete:function(){ if(envImage) envImage.style.display='none'; }}); }
+      envVideo.addEventListener('timeupdate', verVideo);
+"""+js[b:]
+a=js.index("      var dur = envVideo.duration;\n      var timeout");b=js.index("    } else {\n      triggerFlash();",a)
+js=js[:a]+"""      var ultimo = -1, quieto = 0;
+      safetyTimer = setInterval(function(){
+        if(flashed) return;
+        if(envVideo.currentTime > ultimo){ ultimo = envVideo.currentTime; quieto = 0; return; }
+        if(++quieto >= 10) triggerFlash();
+      }, 500);
+"""+js[b:]
+js=rep(js,'clearTimeout(safetyTimer)','clearInterval(safetyTimer)')
 # respaldo de audio propio (no la canción de otra boda)
 js=js.replace('https://boda-isaac-y-claudia.vercel.app/cancion.mp3','cancion.mp3')
 # ── head ──
@@ -91,7 +131,8 @@ head=s[:i0-7];D='Nuestra boda · Sábado 17 de abril de 2027 · Tlalnepantla'
 head=head.replace('Alma Yesenia & David · Nuestra boda · Sábado 2 de enero de 2027 · Morelia','Marsy & Sergio · '+D).replace('Nuestra boda · Sábado 2 de enero de 2027 · Morelia',D).replace('Alma Yesenia & David · 2 Enero 2027 · Morelia','Marsy & Sergio · 17 Abril 2027').replace('Alma Yesenia & David · 2 Enero 2027','Marsy & Sergio · 17 Abril 2027').replace('Alma Yesenia y David','Marsy y Sergio').replace('boda-alma-y-luis','boda-marsy-y-sergio').replace('href="hed.jpeg"','href="fotos/f2.webp"').replace('&family=Pinyon+Script','')
 head=re.sub(r'<meta property="og:url"[^\n]*\n|<meta name="twitter:url"[^\n]*\n','',head)
 head=head.replace('&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;','&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;')
-env=body[:body.index('<!-- LOADER -->')]
+env=body[:body.index('<!-- LOADER -->')].replace('envelope.png','envelope.jpg')
+head=head.replace('og-image.jpg','og-image.jpg?v=3')
 top='''<!-- MUSIC -->
 <audio id="music" preload="none" loop>
   <source src="cancion.mp3" type="audio/mpeg">
@@ -109,9 +150,9 @@ top='''<!-- MUSIC -->
 '''
 js_end=js.rindex('</body>') if '</body>' in js else len(js)
 cfg="<script>window.LP_CONFIG={flareMini:'assets/flare-mini.webp',borde:'#FBF4FD',fundido:240,seda:{sombra:'#CFA0DE',base:'#EFD9F6',luz:'#FFFFFF'},niebla:'216,150,228',causticas:'#FBE4FD'};</script>\n"
-out=(head+'<style>'+css+col(B('C-galeria.css'))+itc+col(B('R-sobres.css'))+col(B('R-transfer.css'))+ex+vin+rd(K+'luz-premium.css')+rd(P+'_src/marsy.css')+'</style>\n</head>\n'
+out=(head+'<style>'+css+col(B('C-galeria.css'))+itc+col(B('R-sobres.css'))+col(B('R-transfer.css'))+gcss+ex+vin+rd(K+'luz-premium.css')+rd(P+'_src/marsy.css')+'</style>\n</head>\n'
  +env+top+cuerpo+'\n  <!-- ÁLBUM -->\n'+album+'\n  <!-- RSVP -->\n'+rsvp+'\n'+foot+'\n\n</div>\n\n'+js[:js_end]
- +'<script>\n'+exj+'</script>\n<script>\n'+col(gj)+'</script>\n<script>\n'+B('K-itin.js')+'</script>\n<script>\n'+col(B('R-sobres.js'))+B('R-transfer.js')+'</script>\n<script>\n'+rd(P+'_src/marsy.js')+'</script>\n'+cfg+'<script>\n'+rep(rd(K+'luz-premium.js'),'float time=t*.35+23.','float time=t*.1+23.')+'\n</script>\n</body>\n</html>\n')
+ +'<script>\n'+exj+'</script>\n<script>\n'+col(gj)+'</script>\n<script>\n'+B('K-itin.js')+'</script>\n<script>\n'+col(B('R-sobres.js'))+B('R-transfer.js')+'</script>\n<script>\n'+rd(P+'_src/marsy.js')+rd(P+'_src/regalo.js')+'</script>\n'+cfg+'<script>\n'+rep(rd(K+'luz-premium.js'),'float time=t*.35+23.','float time=t*.1+23.')+'\n</script>\n</body>\n</html>\n')
 io.open(P+'index.html','w',encoding='utf-8',newline='\n').write(out)
 io.open(P+'vercel.json','w',newline='\n').write('{\n  "redirects": [\n    { "source": "/album", "destination": "https://panel-invitados.vercel.app/subir/boda-marsy-y-sergio", "permanent": false }\n  ],\n  "headers": [\n    { "source": "/(assets|fotos)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }\n  ]\n}\n')
 print(len(out),[w for w in ('Alma','David','alma','Nicole','Leslie','N&amp;L','Morelia','hed.jpeg','isaac','MAPA@@') if w in out])

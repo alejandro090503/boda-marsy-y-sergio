@@ -182,3 +182,32 @@ button.vinyl-btn{--vn:58px!important;right:24px!important}
 /* el 7 no pisa el mes */
 .fecha-num{font-variant-numeric:lining-nums;margin-bottom:8px}
 .itin .kit-itin-pv{font-size:22px;font-style:italic}
+
+/* ── regalo de la transferencia ── */
+.tb-wrap{margin-top:30px}
+.giftbox-stage{margin:0 auto;min-height:290px}
+.giftbox svg{overflow:visible;filter:drop-shadow(0 18px 24px rgba(82,4,88,.3))}
+.giftbox-cta{font-family:var(--sans);font-size:14px;letter-spacing:.18em;padding-left:.18em;color:#85189A}
+.gift-backdrop{z-index:9000;visibility:hidden;background:rgba(58,2,64,.72);backdrop-filter:none;-webkit-backdrop-filter:none;transition:opacity .45s ease,visibility 0s .45s}
+.gift-backdrop.is-open{visibility:visible;transition:opacity .45s ease}
+.gift-reveal{max-width:370px;padding:46px 22px 30px;border:0;border-radius:22px;background:#FEFBFF;text-align:center;transform:translateY(60px) scale(.3);transition:opacity .4s ease,transform .75s cubic-bezier(.2,1.2,.35,1)}
+.gift-reveal::before{border-radius:15px;border-color:rgba(177,75,181,.4)}
+.gift-close{width:44px;height:44px;border-color:rgba(133,24,154,.4);background:#fff;color:#520458}
+.gr-bbva{display:block;height:38px;width:auto;margin:6px auto 18px}
+.gift-reveal .gr-title{font-size:27px;color:#520458;margin-bottom:12px}
+.gift-reveal .gr-acc-n{font-size:18px;font-weight:600;letter-spacing:0;text-transform:none;padding:0;color:#520458}
+.gr-lbl{font-size:13px;font-weight:600;letter-spacing:.2em;color:#85189A;margin-top:16px}
+.gr-clabe{font-family:var(--sans);font-size:clamp(20px,6vw,24px);font-weight:600;color:#520458;font-variant-numeric:tabular-nums;margin:2px 0 20px;-webkit-user-select:all;user-select:all;white-space:nowrap}
+.gr-copy{border:0;cursor:pointer;position:relative;z-index:1;min-width:200px}.gr-copy.ok{background:#520458!important;color:#fff!important}
+.gift-reveal .tb-toast{font-size:14px;letter-spacing:.04em;text-transform:none;font-weight:600;color:#85189A}.gift-reveal .tb-toast.show{height:22px}
+
+/* ── pie: la tinta baja sin fin ── */
+footer::before{display:none}
+.pie-tinta{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:#520458;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.3) 70px,#000 190px);mask-image:linear-gradient(transparent,rgba(0,0,0,.3) 70px,#000 190px)}
+.pie-tinta div{position:absolute;top:0;left:50%;width:max(100%,460px);margin-left:min(-50%,-230px);animation:pieBaja 46s linear infinite;will-change:transform}
+.pie-tinta img{display:block;width:100%;height:auto;margin-bottom:-1px}
+.pie-tinta::after{content:"";position:absolute;inset:0;background:rgba(82,4,88,.2)}
+@keyframes pieBaja{from{transform:translate3d(0,-25%,0)}to{transform:translate3d(0,0,0)}}
+#envelope-screen.se-va{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.pie-tinta div,.giftbox-cta{animation:none!important}}
+#envelope-screen.abriendo #env-hint{opacity:0!important;visibility:hidden;animation:none!important;transition:opacity .4s ease,visibility 0s .4s}

@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Marsy & Sergio · 17 Abril 2027">
 <meta property="og:description" content="Nuestra boda · Sábado 17 de abril de 2027 · Tlalnepantla">
-<meta property="og:image" content="https://boda-marsy-y-sergio.vercel.app/og-image.jpg">
-<meta property="og:image:secure_url" content="https://boda-marsy-y-sergio.vercel.app/og-image.jpg">
+<meta property="og:image" content="https://boda-marsy-y-sergio.vercel.app/og-image.jpg?v=3">
+<meta property="og:image:secure_url" content="https://boda-marsy-y-sergio.vercel.app/og-image.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Marsy & Sergio · 17 Abril 2027">
 <meta name="twitter:description" content="Nuestra boda · Sábado 17 de abril de 2027 · Tlalnepantla">
-<meta name="twitter:image" content="https://boda-marsy-y-sergio.vercel.app/og-image.jpg">
+<meta name="twitter:image" content="https://boda-marsy-y-sergio.vercel.app/og-image.jpg?v=3">
 
 <link rel="preload" as="image" href="fotos/f2.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1110,7 +1110,66 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .tb-copy-label{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--accent-deep);margin:14px 0 0;padding-left:.3em}
 .tb-toast{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);height:0;opacity:0;overflow:hidden;transition:opacity .3s,height .3s,margin .3s}
 .tb-toast.show{opacity:1;height:18px;margin-top:10px}
-/* A · polvo de estrellas bajo los nombres (oro rosa + champán sobre la foto) */
+/* --- La caja --- */
+.giftbox-stage{position:relative;margin:52px auto 0;max-width:560px;min-height:300px;display:flex;align-items:center;justify-content:center}
+.giftbox{
+  position:relative;width:190px;cursor:pointer;background:none;border:none;padding:0;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.giftbox:hover{transform:translateY(-8px) scale(1.03)}
+.giftbox:focus-visible{outline:2px solid var(--gold-deep);outline-offset:10px;border-radius:6px}
+.giftbox.is-open{pointer-events:none}
+.giftbox svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 34px rgba(82,4,88,.28))}
+.giftbox-lid{transform-origin:50% 100%;transition:transform .6s cubic-bezier(.34,1.4,.5,1),opacity .55s ease}
+.giftbox.is-open .giftbox-lid{transform:translateY(-52px) rotate(-14deg);opacity:0}
+.giftbox-cta{
+  display:block;margin-top:22px;font-family:var(--italiana);font-size:12px;font-weight:600;
+  letter-spacing:.36em;text-transform:uppercase;padding-left:.36em;color:var(--gold-deep);
+  animation:giftPulse 2.6s ease-in-out infinite;transition:opacity .4s;
+}
+@keyframes giftPulse{0%,100%{opacity:.6}50%{opacity:1}}
+.giftbox-cta.is-hidden{opacity:0;animation:none}
+#confetti-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* --- Modal de regalo a pantalla completa --- */
+.gift-backdrop{
+  position:fixed;inset:0;z-index:900;
+  background:rgba(21,30,52,.55);
+  backdrop-filter:blur(16px) saturate(1.05);-webkit-backdrop-filter:blur(16px) saturate(1.05);
+  opacity:0;pointer-events:none;transition:opacity .45s ease;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(16px,4vw,40px);
+}
+.gift-backdrop.is-open{opacity:1;pointer-events:auto}
+body.gift-locked{overflow:hidden}
+
+.gift-reveal{
+  position:relative;width:100%;max-width:560px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:rgba(245,241,230,.94);
+  backdrop-filter:blur(20px) saturate(1.1);-webkit-backdrop-filter:blur(20px) saturate(1.1);
+  border:1px solid rgba(177,75,181,.5);
+  padding:clamp(34px,5vw,46px) 0 clamp(26px,4vw,34px);
+  box-shadow:0 34px 90px rgba(15,23,40,.45),inset 0 0 0 1px rgba(255,255,255,.4);
+  opacity:0;transform:translateY(26px) scale(.94);
+  transition:opacity .5s ease,transform .55s cubic-bezier(.2,.7,.2,1);
+}
+.gift-backdrop.is-open .gift-reveal{opacity:1;transform:none}
+.gift-reveal::before{content:"";position:absolute;inset:9px;border:1px solid rgba(177,75,181,.2);pointer-events:none}
+.gift-reveal-eyebrow{font-family:var(--italiana);font-size:12px;font-weight:600;letter-spacing:.36em;text-transform:uppercase;padding-left:.36em;color:var(--gold-deep);margin-bottom:4px;text-align:center}
+
+.gift-close{
+  position:absolute;top:12px;right:12px;z-index:3;
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(177,75,181,.5);background:rgba(245,241,230,.9);
+  color:var(--accent-deep);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .3s,color .3s,transform .3s;padding:0;
+}
+.gift-close:hover{background:var(--accent-deep);color:var(--paper);transform:rotate(90deg)}
+.gift-close:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+.gift-close svg{width:16px;height:16px}
+
+.gr-title{font-family:var(--display);font-style:italic}/* A · polvo de estrellas bajo los nombres (oro rosa + champán sobre la foto) */
 .ely-horizonte{position:relative;display:block;height:34px;margin:6px auto 0;width:100%;pointer-events:none;z-index:0}
 .ely-horizonte .hz-line{position:absolute;left:50%;top:50%;width:78%;max-width:320px;height:1.5px;transform:translateX(-50%);z-index:2;
   background:linear-gradient(90deg,transparent,#E89CF2 22%,#FDF3FF 50%,#E89CF2 78%,transparent);box-shadow:0 0 16px 2px rgba(232,156,242,.55)}
@@ -1415,13 +1474,42 @@ button.vinyl-btn{--vn:58px!important;right:24px!important}
 /* el 7 no pisa el mes */
 .fecha-num{font-variant-numeric:lining-nums;margin-bottom:8px}
 .itin .kit-itin-pv{font-size:22px;font-style:italic}
+
+/* ── regalo de la transferencia ── */
+.tb-wrap{margin-top:30px}
+.giftbox-stage{margin:0 auto;min-height:290px}
+.giftbox svg{overflow:visible;filter:drop-shadow(0 18px 24px rgba(82,4,88,.3))}
+.giftbox-cta{font-family:var(--sans);font-size:14px;letter-spacing:.18em;padding-left:.18em;color:#85189A}
+.gift-backdrop{z-index:9000;visibility:hidden;background:rgba(58,2,64,.72);backdrop-filter:none;-webkit-backdrop-filter:none;transition:opacity .45s ease,visibility 0s .45s}
+.gift-backdrop.is-open{visibility:visible;transition:opacity .45s ease}
+.gift-reveal{max-width:370px;padding:46px 22px 30px;border:0;border-radius:22px;background:#FEFBFF;text-align:center;transform:translateY(60px) scale(.3);transition:opacity .4s ease,transform .75s cubic-bezier(.2,1.2,.35,1)}
+.gift-reveal::before{border-radius:15px;border-color:rgba(177,75,181,.4)}
+.gift-close{width:44px;height:44px;border-color:rgba(133,24,154,.4);background:#fff;color:#520458}
+.gr-bbva{display:block;height:38px;width:auto;margin:6px auto 18px}
+.gift-reveal .gr-title{font-size:27px;color:#520458;margin-bottom:12px}
+.gift-reveal .gr-acc-n{font-size:18px;font-weight:600;letter-spacing:0;text-transform:none;padding:0;color:#520458}
+.gr-lbl{font-size:13px;font-weight:600;letter-spacing:.2em;color:#85189A;margin-top:16px}
+.gr-clabe{font-family:var(--sans);font-size:clamp(20px,6vw,24px);font-weight:600;color:#520458;font-variant-numeric:tabular-nums;margin:2px 0 20px;-webkit-user-select:all;user-select:all;white-space:nowrap}
+.gr-copy{border:0;cursor:pointer;position:relative;z-index:1;min-width:200px}.gr-copy.ok{background:#520458!important;color:#fff!important}
+.gift-reveal .tb-toast{font-size:14px;letter-spacing:.04em;text-transform:none;font-weight:600;color:#85189A}.gift-reveal .tb-toast.show{height:22px}
+
+/* ── pie: la tinta baja sin fin ── */
+footer::before{display:none}
+.pie-tinta{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:#520458;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.3) 70px,#000 190px);mask-image:linear-gradient(transparent,rgba(0,0,0,.3) 70px,#000 190px)}
+.pie-tinta div{position:absolute;top:0;left:50%;width:max(100%,460px);margin-left:min(-50%,-230px);animation:pieBaja 46s linear infinite;will-change:transform}
+.pie-tinta img{display:block;width:100%;height:auto;margin-bottom:-1px}
+.pie-tinta::after{content:"";position:absolute;inset:0;background:rgba(82,4,88,.2)}
+@keyframes pieBaja{from{transform:translate3d(0,-25%,0)}to{transform:translate3d(0,0,0)}}
+#envelope-screen.se-va{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.pie-tinta div,.giftbox-cta{animation:none!important}}
+#envelope-screen.abriendo #env-hint{opacity:0!important;visibility:hidden;animation:none!important;transition:opacity .4s ease,visibility 0s .4s}
 </style>
 </head>
 <body>
 
 <!-- ENVELOPE OPENING SEQUENCE -->
 <div id="envelope-screen" role="button" aria-label="Toca para abrir la invitación" tabindex="0">
-  <img id="env-image" src="envelope.png" alt="">
+  <img id="env-image" src="envelope.jpg" alt="">
   <video id="env-video" muted playsinline preload="auto">
     <source src="envelope.mp4" type="video/mp4">
   </video>
@@ -1665,28 +1753,44 @@ button.vinyl-btn{--vn:58px!important;right:24px!important}
 </div>
 
     <div class="container tb-wrap">
-<!-- INSERTAR: dentro del contenedor de regalos, donde va la card de transferencia; requiere R-transfer.css y R-transfer.js -->
-<div class="tb-card">
-  <div class="tb-logo">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
-      <rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M3 10h18"/><path d="M7 15h4"/>
-    </svg>
+<div class="giftbox-stage">
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div>
+    <button class="giftbox" id="giftbox" type="button" aria-label="Abrir los datos para transferencia" aria-expanded="false" aria-controls="gift-backdrop">
+<svg viewBox="0 0 200 190" fill="none" aria-hidden="true">
+              <rect x="26" y="72" width="148" height="104" rx="4" fill="#6A0F78"/>
+              <rect x="26" y="72" width="148" height="104" rx="4" fill="url(#gbShade)"/>
+              <rect x="88" y="72" width="24" height="104" fill="#E89CF2"/>
+              <rect x="26" y="112" width="148" height="15" fill="#E89CF2"/>
+              <rect x="26.7" y="72.7" width="146.6" height="102.6" rx="3.3" stroke="#B14BB5" stroke-width="1.4"/>
+              <g class="giftbox-lid">
+                <rect x="16" y="54" width="168" height="26" rx="4" fill="#85189A"/>
+                <rect x="16.7" y="54.7" width="166.6" height="24.6" rx="3.3" stroke="#B14BB5" stroke-width="1.4"/>
+                <rect x="88" y="54" width="24" height="26" fill="#E89CF2"/>
+                <path d="M100 54 C100 40 84 26 70 32 C58 37 62 52 78 54 Z" fill="#E89CF2" stroke="#B14BB5" stroke-width="1.2"/>
+                <path d="M100 54 C100 40 116 26 130 32 C142 37 138 52 122 54 Z" fill="#E89CF2" stroke="#B14BB5" stroke-width="1.2"/>
+                <circle cx="100" cy="52" r="8" fill="#FBE4FD" stroke="#B14BB5" stroke-width="1.2"/>
+              </g>
+              <defs>
+                <linearGradient id="gbShade" x1="26" y1="72" x2="174" y2="176" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#ffffff" stop-opacity=".14"/><stop offset="1" stop-color="#000000" stop-opacity=".2"/>
+                </linearGradient>
+              </defs>
+            </svg>
+    </button>
+    <span class="giftbox-cta" id="giftbox-cta">Toca el regalo</span>
   </div>
-  <div class="tb-title">Transferencia</div>
-  <div class="tb-bankname">BBVA</div>
-  <div class="tb-accounts">
-    <div class="tb-acc">
-      <div class="tb-acc-info">
-        <div class="tb-acc-n">Martha Salazar</div>
-        <div class="tb-acc-c">012180029240550555</div>
-      </div>
-      <button class="tb-acc-btn tb-copy" data-clabe="012180029240550555" type="button" aria-label="Copiar CLABE">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-      </button>
-    </div>
+</div>
+<div class="gift-backdrop" id="gift-backdrop" role="dialog" aria-modal="true" aria-label="Transferencia">
+  <div class="gift-reveal">
+    <button class="gift-close" id="gift-close" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <img class="gr-bbva" src="assets/bbva-logo.svg" alt="BBVA" decoding="async">
+    <div class="gr-title">Transferencia</div>
+    <div class="gr-acc-n">Martha Salazar</div>
+    <div class="gr-lbl">CLABE</div>
+    <div class="gr-clabe">012180029240550555</div>
+    <button class="btn gr-copy" data-clabe="012180029240550555" type="button">Copiar CLABE</button>
   </div>
-  <p class="tb-copy-label">Copiar CLABE</p>
-  <div class="tb-toast" id="tbToast" role="status" aria-live="polite">¡CLABE copiada!</div>
 </div>
 
     </div>
@@ -1798,6 +1902,7 @@ button.vinyl-btn{--vn:58px!important;right:24px!important}
 
 
   <footer>
+    <div class="pie-tinta" aria-hidden="true"><div><img src="assets/tinta-pie.webp" alt="" width="768" height="1016" decoding="async"><img src="assets/tinta-pie.webp" alt="" width="768" height="1016" decoding="async"><img src="assets/tinta-pie.webp" alt="" width="768" height="1016" decoding="async"><img src="assets/tinta-pie.webp" alt="" width="768" height="1016" decoding="async"></div></div>
     <div class="lp-niebla"></div>
     <canvas class="lp-caida" data-n="6" data-sprites="assets/caida-1.webp,assets/caida-2.webp,assets/caida-3.webp"></canvas>
     <div class="container footer-inner">
@@ -1898,37 +2003,25 @@ function launchInvitation(){
 
   if(envImage) gsap.fromTo(envImage,{opacity:0},{opacity:1,duration:1,ease:'power2.out',delay:.2});
 
-  function revealInvitation(){
-    envScreen.style.display = 'none';
-    wrap.style.visibility = 'visible';
-    try { launchInvitation(); } catch(e){}
-    try { startMusic(); } catch(e){}
-    if(envFlash){
-      gsap.to(envFlash,{opacity:0,duration:1.2,ease:'power2.inOut',delay:.1,
-        onComplete:()=>{envFlash.style.display='none'}});
-    }
-  }
-
   function triggerFlash(){
     if(flashed) return;
     flashed = true;
-    if(safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
-
-    if(envFlash){
-      gsap.to(envFlash,{
-        opacity:1, duration:1.4, ease:'power2.inOut',
-        onComplete: revealInvitation
-      });
-    } else {
-      revealInvitation();
-    }
+    if(safetyTimer) { clearInterval(safetyTimer); safetyTimer = null; }
+    wrap.style.visibility = 'visible';
+    envScreen.classList.add('se-va');
+    try { launchInvitation(); } catch(e){}
+    try { startMusic(); } catch(e){}
+    gsap.to(envScreen,{opacity:0,duration:1.9,ease:'sine.inOut',onComplete:function(){
+      envScreen.style.display = 'none';
+      try { envVideo.pause(); } catch(e){}
+    }});
   }
 
   function onTimeUpdate(){
     if(flashed) return;
     const dur = envVideo.duration;
     if(!isFinite(dur) || dur <= 0) return;
-    if(envVideo.currentTime >= dur - 2) triggerFlash();
+    if(envVideo.currentTime >= dur - .7) triggerFlash();
   }
 
   function openEnvelope(){
@@ -1943,6 +2036,7 @@ function launchInvitation(){
       } catch(e){}
     }
 
+    envScreen.classList.add('abriendo');
     if(envHint) gsap.to(envHint,{opacity:0,duration:.35,ease:'power2.out'});
 
     if(envVideo && envVideo.querySelector('source')){
@@ -1953,22 +2047,18 @@ function launchInvitation(){
         p.then(function(){ playOk = true; }).catch(function(){ triggerFlash(); });
       }
 
-      if(envImage){
-        gsap.to(envImage,{opacity:0,duration:.7,ease:'power2.inOut',
-          onComplete:function(){envImage.style.display='none'}});
-      }
-      gsap.to(envVideo,{opacity:1,duration:.7,ease:'power2.inOut'});
-
+      var visto = false;
+      function verVideo(){ if(visto || envVideo.currentTime <= 0) return; visto = true; gsap.to(envVideo,{opacity:1,duration:.5,ease:'power2.inOut',onComplete:function(){ if(envImage) envImage.style.display='none'; }}); }
+      envVideo.addEventListener('timeupdate', verVideo);
       envVideo.addEventListener('timeupdate', onTimeUpdate);
       envVideo.addEventListener('ended', triggerFlash);
 
-      var dur = envVideo.duration;
-      var timeout = (isFinite(dur) && dur > 0) ? (dur * 1000 + 3000) : 12000;
-      safetyTimer = setTimeout(triggerFlash, timeout);
-
-      setTimeout(function(){
-        if(!flashed && envVideo.paused && envVideo.currentTime < 0.5) triggerFlash();
-      }, 2000);
+      var ultimo = -1, quieto = 0;
+      safetyTimer = setInterval(function(){
+        if(flashed) return;
+        if(envVideo.currentTime > ultimo){ ultimo = envVideo.currentTime; quieto = 0; return; }
+        if(++quieto >= 10) triggerFlash();
+      }, 500);
     } else {
       triggerFlash();
     }
@@ -2876,7 +2966,31 @@ window.addEventListener('resize',()=>ScrollTrigger.refresh());
   gsap.fromTo('.ad-txt,.ad-txt2',{opacity:0,filter:'blur(16px)',scale:.96},{opacity:1,filter:'blur(0px)',scale:1,duration:1.7,stagger:.35,ease:'power1.out',clearProps:'filter',scrollTrigger:st('.ad-txt')});
   /* galería: título se abre desde el centro */
   gsap.fromTo('.gal-head h2',{clipPath:'inset(0 50% 0 50%)'},{clipPath:'inset(0 -5% 0 -5%)',duration:1.4,ease:'power3.inOut',scrollTrigger:st('.gal-head')});
-  gsap.fromTo('.tb-card',{opacity:0,y:60},{opacity:1,y:0,duration:1.1,ease:'back.out(1.3)',scrollTrigger:st('.tb-card','top 90%')});
+  gsap.fromTo('.giftbox-stage > div',{opacity:0,y:-90,rotate:-8},{opacity:1,y:0,rotate:0,duration:1.3,ease:'bounce.out',scrollTrigger:st('.giftbox-stage','top 86%')});
+})();
+/* regalo que se abre (diseño de Paola & Iván) */
+(function(){
+  var box=document.getElementById('giftbox'),cta=document.getElementById('giftbox-cta'),m=document.getElementById('gift-backdrop'),x=document.getElementById('gift-close'),cv=document.getElementById('confetti-canvas'),open=false;
+  if(!box||!m)return;
+  document.body.appendChild(m);                       /* fixed siempre respecto a la pantalla (iOS) */
+  m.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+  function burst(){
+    if(prefersReduced)return;
+    var r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),g=cv.getContext('2d'),C=['#520458','#85189A','#D562C6','#E89CF2','#FFFFFF'],P=[],t0=0;
+    cv.width=r.width*d;cv.height=r.height*d;g.scale(d,d);
+    for(var i=0;i<54;i++){var a=Math.PI*2*i/54,s=3+Math.random()*4.5;P.push({x:r.width/2,y:r.height/2,vx:Math.cos(a)*s*.8,vy:Math.sin(a)*s*.7-3.4,w:5+Math.random()*6,h:3+Math.random()*4,r:a,q:(Math.random()-.5)*.2,c:C[i%5]})}
+    (function f(t){t0=t0||t;var l=1-(t-t0)/2200;g.clearRect(0,0,r.width,r.height);if(l<=0)return;
+      P.forEach(function(p){p.vy+=.14;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.q;g.save();g.globalAlpha=l;g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()});requestAnimationFrame(f)})(performance.now());
+  }
+  box.addEventListener('click',function(e){if(open)return;open=true;box.classList.add('is-open');box.setAttribute('aria-expanded','true');cta.classList.add('is-hidden');burst();
+    setTimeout(function(){m.classList.add('is-open');if(e.detail===0)x.focus()},420)});
+  function close(){if(!open)return;m.classList.remove('is-open');setTimeout(function(){open=false;box.classList.remove('is-open');box.setAttribute('aria-expanded','false');cta.classList.remove('is-hidden')},420)}
+  x.addEventListener('click',close);m.addEventListener('click',function(e){if(e.target===m)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var b=m.querySelector('.gr-copy'),n=m.querySelector('.gr-clabe'),tm;
+  function listo(){b.textContent='¡CLABE copiada!';b.classList.add('ok');clearTimeout(tm);tm=setTimeout(function(){b.textContent='Copiar CLABE';b.classList.remove('ok')},2400)}
+  function plan(){var t=document.createElement('textarea');t.value=b.dataset.clabe;t.readOnly=true;t.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';m.appendChild(t);t.select();t.setSelectionRange(0,30);var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();
+    if(ok)listo();else{getSelection().selectAllChildren(n);b.textContent='Mantén presionada la CLABE'}}
+  b.addEventListener('click',function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(b.dataset.clabe).then(listo,plan);else plan()});
 })();
 </script>
 <script>window.LP_CONFIG={flareMini:'assets/flare-mini.webp',borde:'#FBF4FD',fundido:240,seda:{sombra:'#CFA0DE',base:'#EFD9F6',luz:'#FFFFFF'},niebla:'216,150,228',causticas:'#FBE4FD'};</script>
