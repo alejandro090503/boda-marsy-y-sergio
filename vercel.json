@@ -1,1 +1,8 @@
-{"rewrites":[{"source":"/(.*)","destination":"/index.html"}]}
+{
+  "redirects": [
+    { "source": "/album", "destination": "https://panel-invitados.vercel.app/subir/boda-marsy-y-sergio", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(assets|fotos)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ]
+}
