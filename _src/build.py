@@ -56,6 +56,9 @@ it='''<div class="kit-itin" id="kitItiRoot">
     <svg class="kit-itin-svg" aria-hidden="true"><polyline id="kitItiLine" pathLength="1" points="0,0"/></svg>
     <div class="kit-itin-row"><div class="kit-itin-c"><span class="kit-itin-h">2:45 pm</span><span class="kit-itin-e">Ceremonia religiosa</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
     <div class="kit-itin-row kit-itin-r"><div class="kit-itin-c"><span class="kit-itin-h">4:00 pm</span><span class="kit-itin-e">Recepción</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
+    <div class="kit-itin-row"><div class="kit-itin-c"><span class="kit-itin-h kit-itin-pv">Provisional</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
+    <div class="kit-itin-row kit-itin-r"><div class="kit-itin-c"><span class="kit-itin-h kit-itin-pv">Provisional</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
+    <div class="kit-itin-row"><div class="kit-itin-c"><span class="kit-itin-h kit-itin-pv">Provisional</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
   </div>
 </div>'''
 sob=rep(rep(col(B('R-sobres.html')),'Celebra con nosotras','Con cariño'),'N&amp;L','S&amp;M')
@@ -108,7 +111,7 @@ js_end=js.rindex('</body>') if '</body>' in js else len(js)
 cfg="<script>window.LP_CONFIG={flareMini:'assets/flare-mini.webp',borde:'#FBF4FD',fundido:240,seda:{sombra:'#CFA0DE',base:'#EFD9F6',luz:'#FFFFFF'},niebla:'216,150,228',causticas:'#FBE4FD'};</script>\n"
 out=(head+'<style>'+css+col(B('C-galeria.css'))+itc+col(B('R-sobres.css'))+col(B('R-transfer.css'))+ex+vin+rd(K+'luz-premium.css')+rd(P+'_src/marsy.css')+'</style>\n</head>\n'
  +env+top+cuerpo+'\n  <!-- ÁLBUM -->\n'+album+'\n  <!-- RSVP -->\n'+rsvp+'\n'+foot+'\n\n</div>\n\n'+js[:js_end]
- +'<script>\n'+exj+'</script>\n<script>\n'+col(gj)+'</script>\n<script>\n'+B('K-itin.js')+'</script>\n<script>\n'+col(B('R-sobres.js'))+B('R-transfer.js')+'</script>\n<script>\n'+rd(P+'_src/marsy.js')+'</script>\n'+cfg+'<script>\n'+rd(K+'luz-premium.js')+'\n</script>\n</body>\n</html>\n')
+ +'<script>\n'+exj+'</script>\n<script>\n'+col(gj)+'</script>\n<script>\n'+B('K-itin.js')+'</script>\n<script>\n'+col(B('R-sobres.js'))+B('R-transfer.js')+'</script>\n<script>\n'+rd(P+'_src/marsy.js')+'</script>\n'+cfg+'<script>\n'+rep(rd(K+'luz-premium.js'),'float time=t*.35+23.','float time=t*.1+23.')+'\n</script>\n</body>\n</html>\n')
 io.open(P+'index.html','w',encoding='utf-8',newline='\n').write(out)
 io.open(P+'vercel.json','w',newline='\n').write('{\n  "redirects": [\n    { "source": "/album", "destination": "https://panel-invitados.vercel.app/subir/boda-marsy-y-sergio", "permanent": false }\n  ],\n  "headers": [\n    { "source": "/(assets|fotos)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }\n  ]\n}\n')
 print(len(out),[w for w in ('Alma','David','alma','Nicole','Leslie','N&amp;L','Morelia','hed.jpeg','isaac','MAPA@@') if w in out])

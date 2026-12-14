@@ -175,3 +175,10 @@ footer .lp-niebla{z-index:-1;opacity:.5;-webkit-mask-image:linear-gradient(trans
 footer{--lp-metal-1:#D562C6;--lp-metal-2:#E89CF2;--lp-metal-5:#E89CF2}
 button.vinyl-btn{--vn:58px!important;right:24px!important}
 .vn-needle{width:36px!important;right:-15px!important}
+
+/* luz sobre las fotos: más lenta y suave */
+.fecha .lp-causticas{opacity:.48}
+.car3d-photo::after{animation-duration:14s;opacity:.55}
+/* el 7 no pisa el mes */
+.fecha-num{font-variant-numeric:lining-nums;margin-bottom:8px}
+.itin .kit-itin-pv{font-size:22px;font-style:italic}

@@ -1408,6 +1408,13 @@ footer .lp-niebla{z-index:-1;opacity:.5;-webkit-mask-image:linear-gradient(trans
 footer{--lp-metal-1:#D562C6;--lp-metal-2:#E89CF2;--lp-metal-5:#E89CF2}
 button.vinyl-btn{--vn:58px!important;right:24px!important}
 .vn-needle{width:36px!important;right:-15px!important}
+
+/* luz sobre las fotos: más lenta y suave */
+.fecha .lp-causticas{opacity:.48}
+.car3d-photo::after{animation-duration:14s;opacity:.55}
+/* el 7 no pisa el mes */
+.fecha-num{font-variant-numeric:lining-nums;margin-bottom:8px}
+.itin .kit-itin-pv{font-size:22px;font-style:italic}
 </style>
 </head>
 <body>
@@ -1547,6 +1554,9 @@ button.vinyl-btn{--vn:58px!important;right:24px!important}
     <svg class="kit-itin-svg" aria-hidden="true"><polyline id="kitItiLine" pathLength="1" points="0,0"/></svg>
     <div class="kit-itin-row"><div class="kit-itin-c"><span class="kit-itin-h">2:45 pm</span><span class="kit-itin-e">Ceremonia religiosa</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
     <div class="kit-itin-row kit-itin-r"><div class="kit-itin-c"><span class="kit-itin-h">4:00 pm</span><span class="kit-itin-e">Recepción</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
+    <div class="kit-itin-row"><div class="kit-itin-c"><span class="kit-itin-h kit-itin-pv">Provisional</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
+    <div class="kit-itin-row kit-itin-r"><div class="kit-itin-c"><span class="kit-itin-h kit-itin-pv">Provisional</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
+    <div class="kit-itin-row"><div class="kit-itin-c"><span class="kit-itin-h kit-itin-pv">Provisional</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
   </div>
 </div>
     </div>
@@ -2939,7 +2949,7 @@ window.addEventListener('resize',()=>ScrollTrigger.refresh());
   /* 8 · cáusticas en GPU (una sola canvas por escena) */
   document.querySelectorAll('.lp-causticas').forEach(function(c){
     var gl=c.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl){c.remove();return}
-    var pr=prog(gl,HP+'uniform vec2 res;uniform float t;uniform vec3 col;void main(){vec2 uv=gl_FragCoord.xy/res;float time=t*.35+23.;vec2 p=uv*6.28318*vec2(1.4*res.x/res.y/1.5,1.)-250.;vec2 i=p;float c=1.;float inten=.005;'+
+    var pr=prog(gl,HP+'uniform vec2 res;uniform float t;uniform vec3 col;void main(){vec2 uv=gl_FragCoord.xy/res;float time=t*.1+23.;vec2 p=uv*6.28318*vec2(1.4*res.x/res.y/1.5,1.)-250.;vec2 i=p;float c=1.;float inten=.005;'+
       'for(int n=0;n<5;n++){float tt=time*(1.-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));c+=1./length(vec2(p.x/(sin(i.x+tt)/inten),p.y/(cos(i.y+tt)/inten)));}'+
       'c/=5.;c=1.17-pow(c,1.4);float v=clamp(pow(abs(c),8.),0.,1.);gl_FragColor=vec4(col*v,v*.92);}');
     var uR=gl.getUniformLocation(pr,'res'),uT=gl.getUniformLocation(pr,'t'),uC=gl.getUniformLocation(pr,'col'),on=false,col=hex(C.causticas||'#FFF8E4');
