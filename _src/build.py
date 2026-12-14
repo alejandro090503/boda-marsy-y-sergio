@@ -124,6 +124,8 @@ js=js[:a]+"""      var ultimo = -1, quieto = 0;
       }, 500);
 """+js[b:]
 js=rep(js,'clearTimeout(safetyTimer)','clearInterval(safetyTimer)')
+# la canción arranca al tocar el sobre y NO se regresa al revelar la invitación
+js=rep(js,"try { musicEl.currentTime = MUSIC_START_OFFSET; }","if(musicEl.currentTime > MUSIC_START_OFFSET && !musicEl.ended) return; // ya va sonando: no regresarla\n  try { musicEl.currentTime = MUSIC_START_OFFSET; }")
 # respaldo de audio propio (no la canción de otra boda)
 js=js.replace('https://boda-isaac-y-claudia.vercel.app/cancion.mp3','cancion.mp3')
 # ── head ──

@@ -2369,6 +2369,7 @@ const musicBtn = document.getElementById('music-btn');
 
 function setMusicStart(){
   if(!musicEl) return;
+  if(musicEl.currentTime > MUSIC_START_OFFSET && !musicEl.ended) return; // ya va sonando: no regresarla
   try { musicEl.currentTime = MUSIC_START_OFFSET; } catch(e){}
 }
 if(musicEl){
