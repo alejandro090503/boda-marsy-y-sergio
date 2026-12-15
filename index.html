@@ -1502,6 +1502,24 @@ footer::before{display:none}
 #envelope-screen.se-va{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.pie-tinta div,.giftbox-cta{animation:none!important}}
 #envelope-screen.abriendo #env-hint{opacity:0!important;visibility:hidden;animation:none!important;transition:opacity .4s ease,visibility 0s .4s}
+
+/* ── modificaciones 15-dic: familia, testigos, vestimenta, regalos y cierre ── */
+.fam-intro{font-family:var(--display);font-style:italic;font-size:20px;line-height:1.5;color:#520458;max-width:560px;margin:-6px auto 26px}
+.fam-intro2{margin:34px auto 18px}
+.fam-cruz{font-style:normal;font-size:.9em;color:#85189A}
+.fam-testigos{max-width:780px;margin:0 auto}
+.fam-testigos p{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;font-size:17px!important}
+.fam-testigos p span{display:block}
+@media(max-width:400px){.fam-testigos p{grid-template-columns:1fr;gap:6px}}
+.fam-cortejo{margin-top:18px}
+.fam-argollas{display:block;width:78px;height:auto;margin:-6px auto 8px}
+.dc-nota{font-family:var(--display);font-style:italic;font-size:19px;color:#520458;margin:22px 0 0}
+#lsGift,#lsGiftHint{display:none!important}
+.ls-heading em{font-style:italic;color:#85189A}
+.rg-txt{font-family:var(--display);font-size:19px;line-height:1.55;color:#520458;max-width:480px;margin:14px auto 0}
+#lluvia-sobres .tb-wrap{margin-top:14px}
+.footer-frase{font-family:var(--display);font-style:italic;font-size:19px;line-height:1.55;color:#FBE4FD;max-width:440px;margin:0 auto 22px}
+.footer-frase span{display:block;margin-top:10px;font-size:17px;opacity:.9}
 </style>
 </head>
 <body>
@@ -1566,11 +1584,16 @@ footer::before{display:none}
     <div class="container">
       <div class="eyebrow">Con el amor de</div>
       <h2>Nuestra <em>familia</em></h2>
+      <p class="fam-intro">Con mucha alegría tenemos el honor de invitarlos a celebrar nuestra unión en compañía de nuestras familias.</p>
       <div class="fam-grid">
-        <div class="fam-c brillo"><h3>Papás de la novia</h3><p>Esther Escorcia Hernández +</p></div>
-        <div class="fam-c brillo"><h3>Papás del novio</h3><p>Mariano Salvador Montiel Baltierra<br>y María de los Ángeles Torres Benigno</p></div>
-        <div class="fam-c brillo"><h3>Padrinos de anillos</h3><p>Marcos Castillo<br>y Anayeli Martínez</p></div>
-        <div class="fam-c brillo"><h3>Damas de honor</h3><p>Karla Salazar<br>Esther Reyes<br>Nadia Montiel</p></div>
+        <div class="fam-c brillo"><h3>Familia de la novia</h3><p>Esther Escorcia Hernández <span class="fam-cruz">&#10013;&#xFE0E;</span><br>Luz María Hernández González</p></div>
+        <div class="fam-c brillo"><h3>Papás del novio</h3><p>Mariano Salvador Montiel Baltierra<br>María de los Ángeles Torres Benigno</p></div>
+      </div>
+      <p class="fam-intro fam-intro2">Con especial cariño, nos acompañarán como testigos de nuestra unión civil:</p>
+      <div class="fam-c brillo fam-testigos"><h3>Testigos</h3><p><span>Karla Salazar Escorcia</span><span>Marilyn Margoth Tellez Cortes</span><span>Jorge Amado Reyes Paredes</span><span>Natanael Salvador Montiel Torres</span></p></div>
+      <div class="fam-grid fam-cortejo">
+        <div class="fam-c brillo"><img class="fam-argollas" src="assets/argollas.webp" alt="Argollas" width="120" height="120" decoding="async"><p>Anayeli Martínez Valero<br>Marcos Castillo Contreras</p></div>
+        <div class="fam-c brillo"><h3>Damas</h3><p>Esther Reyes Salazar<br>Nadia Montiel Torres</p></div>
       </div>
     </div>
   </section>
@@ -1612,7 +1635,7 @@ footer::before{display:none}
       <h2>Un mismo lugar, <em>dos momentos</em></h2>
       <div class="lug-grid">
         <div class="lug beam">
-          <div class="lug-t">Ceremonia religiosa</div>
+          <div class="lug-t">Ceremonia civil</div>
           <div class="lug-h">2:45 <small>PM</small></div>
           <div class="lug-n">Hermoso Jardín</div>
           <p class="lug-d">Tlalnepantla, Edo. de México</p>
@@ -1638,7 +1661,7 @@ footer::before{display:none}
   <h2>El recorrido de <em>nuestro día</em></h2>
   <div class="kit-itin-list" id="kitItiList">
     <svg class="kit-itin-svg" aria-hidden="true"><polyline id="kitItiLine" pathLength="1" points="0,0"/></svg>
-    <div class="kit-itin-row"><div class="kit-itin-c"><span class="kit-itin-h">2:45 pm</span><span class="kit-itin-e">Ceremonia religiosa</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
+    <div class="kit-itin-row"><div class="kit-itin-c"><span class="kit-itin-h">2:45 pm</span><span class="kit-itin-e">Ceremonia civil</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
     <div class="kit-itin-row kit-itin-r"><div class="kit-itin-c"><span class="kit-itin-h">4:00 pm</span><span class="kit-itin-e">Recepción</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
     <div class="kit-itin-row"><div class="kit-itin-c"><span class="kit-itin-h kit-itin-pv">Provisional</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
     <div class="kit-itin-row kit-itin-r"><div class="kit-itin-c"><span class="kit-itin-h kit-itin-pv">Provisional</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
@@ -1658,6 +1681,7 @@ footer::before{display:none}
         <div class="dc-fig" style="--d:0s"><img src="assets/dama.webp" alt="Mujer con vestido de cóctel" decoding="async"><span>Ellas</span></div>
         <div class="dc-fig" style="--d:-3s"><img src="assets/caballero.webp" alt="Hombre con traje" decoding="async"><span>Ellos</span></div>
       </div>
+      <p class="dc-nota">Para ellos, la corbata es opcional.</p>
       <p class="dc-sub">Colores a evitar</p>
       <div class="dc-swatches" role="img" aria-label="Blanco, morado profundo, morado, orquídea y lila">
         <i style="--c:#f6f4f4;--d:0s"></i><i style="--c:#520458;--d:-1s"></i><i style="--c:#85189a;--d:-2s"></i><i style="--c:#d562c6;--d:-3s"></i><i style="--c:#e89cf2;--d:-4s"></i>
@@ -1704,9 +1728,10 @@ footer::before{display:none}
 <!-- INSERTAR: dentro de <section id="lluvia-sobres" class="ls-sec"> (la lluvia es el PRIMER hijo); requiere R-sobres.css y R-sobres.js -->
 <div class="ls-rain" id="lsRain" aria-hidden="true"></div>
 <div class="ls-stage">
-  <span class="ls-eyebrow">Con cariño</span>
-  <h2 class="ls-heading">Lluvia de sobres</h2>
+  <span class="ls-eyebrow">Mesa de regalos</span>
+  <h2 class="ls-heading">Tu presencia es <em>nuestro mejor regalo</em></h2>
   <div class="ls-orn" aria-hidden="true"><i></i><b></b><i></i></div>
+  <p class="rg-txt">Si deseas tener un detalle con nosotros, agradeceremos mucho sea mediante transferencia electrónica o lluvia de sobres el día del evento.</p>
   <button class="ls-gift" id="lsGift" type="button" aria-label="Sobre — toca para abrir" aria-expanded="false">
     <div class="ls-body" id="lsGiftBody">
       <svg class="ls-svg" viewBox="0 0 260 200" preserveAspectRatio="none" aria-hidden="true">
@@ -1905,6 +1930,7 @@ footer::before{display:none}
     <canvas class="lp-caida" data-n="6" data-sprites="assets/caida-1.webp,assets/caida-2.webp,assets/caida-3.webp"></canvas>
     <div class="container footer-inner">
       
+      <p class="footer-frase">El amor nos une, la vida nos encuentra y ustedes hacen inolvidable este momento.<br><span>Será un honor contar con su presencia.</span></p>
       <div class="footer-names lp-cascada">Marsy &amp; Sergio</div>
       <div class="footer-date">17 · 04 · 2027</div>
       <div class="footer-credit">

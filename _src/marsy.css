@@ -210,3 +210,21 @@ footer::before{display:none}
 #envelope-screen.se-va{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.pie-tinta div,.giftbox-cta{animation:none!important}}
 #envelope-screen.abriendo #env-hint{opacity:0!important;visibility:hidden;animation:none!important;transition:opacity .4s ease,visibility 0s .4s}
+
+/* ── modificaciones 15-dic: familia, testigos, vestimenta, regalos y cierre ── */
+.fam-intro{font-family:var(--display);font-style:italic;font-size:20px;line-height:1.5;color:#520458;max-width:560px;margin:-6px auto 26px}
+.fam-intro2{margin:34px auto 18px}
+.fam-cruz{font-style:normal;font-size:.9em;color:#85189A}
+.fam-testigos{max-width:780px;margin:0 auto}
+.fam-testigos p{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;font-size:17px!important}
+.fam-testigos p span{display:block}
+@media(max-width:400px){.fam-testigos p{grid-template-columns:1fr;gap:6px}}
+.fam-cortejo{margin-top:18px}
+.fam-argollas{display:block;width:78px;height:auto;margin:-6px auto 8px}
+.dc-nota{font-family:var(--display);font-style:italic;font-size:19px;color:#520458;margin:22px 0 0}
+#lsGift,#lsGiftHint{display:none!important}
+.ls-heading em{font-style:italic;color:#85189A}
+.rg-txt{font-family:var(--display);font-size:19px;line-height:1.55;color:#520458;max-width:480px;margin:14px auto 0}
+#lluvia-sobres .tb-wrap{margin-top:14px}
+.footer-frase{font-family:var(--display);font-style:italic;font-size:19px;line-height:1.55;color:#FBE4FD;max-width:440px;margin:0 auto 22px}
+.footer-frase span{display:block;margin-top:10px;font-size:17px;opacity:.9}

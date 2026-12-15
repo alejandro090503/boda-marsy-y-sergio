@@ -31,6 +31,7 @@ rsvp=rep(rsvp,'<section class="section-paper rsvp-jen">','<section class="sectio
 foot=body[body.index('  <footer>'):body.index('</footer>')+9]
 foot=re.sub(r'<svg class="footer-ornament".*?</svg>','',foot,flags=re.S)
 foot=re.sub(r'<div class="footer-names">.*?</div>','<div class="footer-names lp-cascada">Marsy &amp; Sergio</div>',foot)
+foot=rep(foot,'<div class="footer-names','<p class="footer-frase">El amor nos une, la vida nos encuentra y ustedes hacen inolvidable este momento.<br><span>Será un honor contar con su presencia.</span></p>\n      <div class="footer-names')
 foot=re.sub(r'<div class="footer-date">.*?</div>','<div class="footer-date">17 · 04 · 2027</div>',foot);foot=rep(foot,'<footer>','<footer>\n    <div class="pie-tinta" aria-hidden="true"><div>'+'<img src="assets/tinta-pie.webp" alt="" width="768" height="1016" decoding="async">'*4+'</div></div>\n    <div class="lp-niebla"></div>\n    <canvas class="lp-caida" data-n="6" data-sprites="assets/caida-1.webp,assets/caida-2.webp,assets/caida-3.webp"></canvas>')
 # ── bloques ──
 B=lambda n:rd(N+'bloques/'+n)
@@ -54,7 +55,7 @@ it='''<div class="kit-itin" id="kitItiRoot">
   <h2>El recorrido de <em>nuestro día</em></h2>
   <div class="kit-itin-list" id="kitItiList">
     <svg class="kit-itin-svg" aria-hidden="true"><polyline id="kitItiLine" pathLength="1" points="0,0"/></svg>
-    <div class="kit-itin-row"><div class="kit-itin-c"><span class="kit-itin-h">2:45 pm</span><span class="kit-itin-e">Ceremonia religiosa</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
+    <div class="kit-itin-row"><div class="kit-itin-c"><span class="kit-itin-h">2:45 pm</span><span class="kit-itin-e">Ceremonia civil</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
     <div class="kit-itin-row kit-itin-r"><div class="kit-itin-c"><span class="kit-itin-h">4:00 pm</span><span class="kit-itin-e">Recepción</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
     <div class="kit-itin-row"><div class="kit-itin-c"><span class="kit-itin-h kit-itin-pv">Provisional</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
     <div class="kit-itin-row kit-itin-r"><div class="kit-itin-c"><span class="kit-itin-h kit-itin-pv">Provisional</span></div><i class="kit-itin-dot" aria-hidden="true"></i></div>
@@ -62,6 +63,8 @@ it='''<div class="kit-itin" id="kitItiRoot">
   </div>
 </div>'''
 sob=rep(rep(col(B('R-sobres.html')),'Celebra con nosotras','Con cariño'),'N&amp;L','S&amp;M')
+sob=rep(rep(sob,'<span class="ls-eyebrow">Con cariño</span>','<span class="ls-eyebrow">Mesa de regalos</span>'),'<h2 class="ls-heading">Lluvia de sobres</h2>','<h2 class="ls-heading">Tu presencia es <em>nuestro mejor regalo</em></h2>')
+sob=rep(sob,'<div class="ls-orn" aria-hidden="true"><i></i><b></b><i></i></div>','<div class="ls-orn" aria-hidden="true"><i></i><b></b><i></i></div>\n  <p class="rg-txt">Si deseas tener un detalle con nosotros, agradeceremos mucho sea mediante transferencia electrónica o lluvia de sobres el día del evento.</p>')
 paola=rd(H+'boda-paola-e-ivan/index.html')
 PAL={'#2C4266':'#6A0F78','#3A5478':'#85189A','#C9A456':'#E89CF2','#755D28':'#B14BB5','#E8D5A0':'#FBE4FD'}
 g0=paola.index('<svg viewBox="0 0 200 190"');svg=paola[g0:paola.index('</svg>',g0)+6]
